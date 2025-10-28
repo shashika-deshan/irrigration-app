@@ -1,2 +1,5 @@
 
 /android/key.properties
+
+# Ignore build output
+build/
