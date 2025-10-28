@@ -53,6 +53,19 @@ android {
         versionName = flutter.versionName
     }
 
+    // Add flavor dimensions
+    flavorDimensions += "app"
+
+    productFlavors {
+        create("user") {
+            dimension = "app"
+        }
+        create("admin") {
+            dimension = "app"
+            applicationIdSuffix = ".admin"
+        }
+    }
+
     buildTypes {
         release {
             if (signingConfigs.findByName("release") != null) {
