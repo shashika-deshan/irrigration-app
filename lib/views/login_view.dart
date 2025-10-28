@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/auth_service.dart';
@@ -11,58 +10,82 @@ class LoginView extends StatefulWidget {
 }
 
 class _LoginViewState extends State<LoginView> {
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-  String _email = '';
-  String _password = '';
-  String _error = '';
+
+  void _showPasswordResetDialog() {
+    final emailController = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Reset Password'),
+        content: TextField(
+          controller: emailController,
+          decoration: const InputDecoration(labelText: 'Email'),
+          keyboardType: TextInputType.emailAddress,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              final authService = Provider.of<AuthService>(context, listen: false);
+              await authService.sendPasswordResetEmail(emailController.text.trim());
+              Navigator.of(context).pop();
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Password reset email sent.')),
+              );
+            },
+            child: const Text('Send'),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final authService = Provider.of<AuthService>(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Login'),
-      ),
+      appBar: AppBar(title: const Text('Admin Login')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Form(
           key: _formKey,
           child: Column(
-            children: <Widget>[
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
               TextFormField(
+                controller: _emailController,
                 decoration: const InputDecoration(labelText: 'Email'),
-                validator: (val) => val!.isEmpty ? 'Enter an email' : null,
-                onChanged: (val) {
-                  setState(() => _email = val);
-                },
+                validator: (value) => value!.isEmpty ? 'Please enter an email' : null,
               ),
               TextFormField(
+                controller: _passwordController,
                 decoration: const InputDecoration(labelText: 'Password'),
                 obscureText: true,
-                validator: (val) =>
-                    val!.length < 6 ? 'Enter a password 6+ chars long' : null,
-                onChanged: (val) {
-                  setState(() => _password = val);
-                },
+                validator: (value) => value!.isEmpty ? 'Please enter a password' : null,
               ),
-              const SizedBox(height: 20.0),
+              const SizedBox(height: 20),
               ElevatedButton(
-                child: const Text('Sign in'),
-                onPressed: () async {
+                onPressed: () {
                   if (_formKey.currentState!.validate()) {
-                    dynamic result = await authService.signIn(_email, _password);
-                    if (result == null) {
-                      setState(() => _error = 'Could not sign in with those credentials');
-                    }
+                    authService.signInWithEmailAndPassword(
+                      _emailController.text,
+                      _passwordController.text,
+                    );
                   }
                 },
+                child: const Text('Login'),
               ),
-              const SizedBox(height: 12.0),
-              Text(
-                _error,
-                style: const TextStyle(color: Colors.red, fontSize: 14.0),
-              ),
+              TextButton(
+                onPressed: _showPasswordResetDialog,
+                child: const Text('Forgot Password?'),
+              )
             ],
           ),
         ),

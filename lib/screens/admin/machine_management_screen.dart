@@ -1,9 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:untitled/models/Machine.dart';
-import 'package:untitled/services/FirestoreService.dart';
-import 'package:untitled/widgets/MachineEditForm.dart';
+import 'package:myapp/models/machine.dart';
+import 'package:myapp/services/firestore_service.dart';
+import 'package:myapp/widgets/machine_edit_form.dart';
 
 class MachineManagementScreen extends StatelessWidget {
   const MachineManagementScreen({super.key});
@@ -24,7 +23,7 @@ class MachineManagementScreen extends StatelessWidget {
                 final machine = machines[index];
                 return ListTile(
                   title: Text(machine.name),
-                  subtitle: Text(machine.operator),
+                  subtitle: Text(machine.number),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -33,7 +32,8 @@ class MachineManagementScreen extends StatelessWidget {
                         onPressed: () {
                           showDialog(
                             context: context,
-                            builder: (context) => MachineEditForm(machine: machine),
+                            builder: (context) =>
+                                MachineEditForm(machine: machine),
                           );
                         },
                       ),

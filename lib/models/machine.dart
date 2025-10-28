@@ -1,31 +1,70 @@
 
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class Machine {
   final String id;
-  final String name;
-  final String operator;
-  final String status;
+  final String? number;
+  final String departmentNumber;
+  final String make;
+  final String model;
+  final String? serialNumber;
+  final String? engineNumber;
+  final String location;
+  final String? operator;
+  final String condition;
+  final String? details;
+  final String createdBy;
+  final Timestamp lastUpdated;
 
   Machine({
     required this.id,
-    required this.name,
-    required this.operator,
-    required this.status,
+    this.number,
+    required this.departmentNumber,
+    required this.make,
+    required this.model,
+    this.serialNumber,
+    this.engineNumber,
+    required this.location,
+    this.operator,
+    required this.condition,
+    this.details,
+    required this.createdBy,
+    required this.lastUpdated,
   });
 
-  factory Machine.fromMap(String id, Map<String, dynamic> data) {
+  factory Machine.fromFirestore(DocumentSnapshot doc) {
+    Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
     return Machine(
-      id: id,
-      name: data['name'] ?? '',
-      operator: data['operator'] ?? '',
-      status: data['status'] ?? 'available',
+      id: doc.id,
+      number: data['number'],
+      departmentNumber: data['departmentNumber'] ?? '',
+      make: data['make'] ?? '',
+      model: data['model'] ?? '',
+      serialNumber: data['serialNumber'],
+      engineNumber: data['engineNumber'],
+      location: data['location'] ?? '',
+      operator: data['operator'],
+      condition: data['condition'] ?? '',
+      details: data['details'],
+      createdBy: data['createdBy'] ?? '',
+      lastUpdated: data['lastUpdated'] ?? Timestamp.now(),
     );
   }
 
-  Map<String, dynamic> toMap() {
+  Map<String, dynamic> toJson() {
     return {
-      'name': name,
+      'number': number,
+      'departmentNumber': departmentNumber,
+      'make': make,
+      'model': model,
+      'serialNumber': serialNumber,
+      'engineNumber': engineNumber,
+      'location': location,
       'operator': operator,
-      'status': status,
+      'condition': condition,
+      'details': details,
+      'createdBy': createdBy,
+      'lastUpdated': lastUpdated,
     };
   }
 }

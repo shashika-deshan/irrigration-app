@@ -1,48 +1,30 @@
+
 # IrrigoTrack Blueprint
 
 ## Overview
 
-IrrigoTrack is a comprehensive Flutter application designed to streamline and enhance the management of agricultural irrigation systems. The project consists of two main applications:
+IrrigoTrack is a Flutter application designed to help farmers and agricultural businesses manage their vehicle and machinery assets. The application has two main components: a user-facing app and an admin app. The user app allows users to view and search for vehicles and machines, while the admin app provides a dashboard for managing these assets, including adding, editing, and deleting them.
 
-1.  **Farmer App:** A mobile application for farmers to monitor and control their irrigation equipment, including vehicles and machinery. It provides real-time status updates and allows for remote operation.
-2.  **Admin App:** A web-based dashboard for administrators to manage the master data of the system, including adding, editing, and deleting vehicles and machines.
+## Implemented Features
 
-## Style and Design
+*   **User App**:
+    *   **Tabbed Navigation**: A new `HomeScreen` with a `TabBar` for easy switching between "Vehicles" and "Machines".
+    *   **Asset Lists**: The `VehicleListScreen` and `MachineListScreen` display assets from Firestore in a clear, card-based layout.
+    *   **Advanced Search**: Users can search for assets by `departmentNumber`, `make`, `model`, `location`, or `engineNumber` within each list.
+    *   **Detail Views**: Tapping an asset opens a dedicated detail screen (`VehicleDetailScreen` or `MachineDetailScreen`) to show all relevant information.
+    *   **Modernized UI**: The asset list items have been redesigned into modern `Card` widgets, incorporating `FontAwesome` icons and improved typography for better readability.
+*   **Admin App**: An admin-facing application that provides a dashboard for managing vehicles and machines. Admins can add, edit, and delete assets.
+*   **Authentication**: The admin app has a secure login system to ensure that only authorized users can access the dashboard.
+*   **Real-time Database**: The application uses Cloud Firestore as a real-time database to store and sync vehicle and machine data.
 
-The applications follow modern design principles, with a focus on usability and clarity. Key design elements include:
+## Current Plan
 
-*   **Colors:** A consistent color scheme based on Material Design principles, with a primary color of blue.
-*   **Typography:** Clear and readable typography, with a focus on hierarchy and legibility.
-*   **Iconography:** Intuitive icons to represent actions and status information.
-*   **Layout:** Responsive layouts that adapt to different screen sizes, ensuring a seamless experience on both mobile and web.
+The following changes have been implemented to enhance the user-facing application:
 
-## Features
+*   **Replaced User Dashboard**: The old `UserDashboardScreen` has been replaced with a more dynamic `HomeScreen` featuring a tabbed interface.
+*   **Created List and Detail Screens**: New screens have been built to display lists of vehicles and machines, and to show detailed information for each asset.
+*   **Improved UI/UX**: The user interface for displaying assets has been significantly improved with a modern card design, better visual hierarchy, and intuitive navigation to detail pages.
+*   **Streamlined Navigation**: The application's wrapper now directs authenticated users to the new, more functional `HomeScreen`.
+*   **Expanded Search**: The search functionality in both the vehicle and machine lists has been upgraded to allow filtering by department number, make, model, location, and engine number.
+*   **Code Cleanup**: Removed the obsolete `user_dashboard_screen.dart` file.
 
-### Farmer App
-
-*   **Real-time Monitoring:** View the live status of all vehicles and machines, including their current activity and location.
-*   **Remote Control:** Start, stop, and control irrigation equipment remotely.
-*   **Notifications:** Receive alerts for important events, such as when a machine completes its task or requires maintenance.
-
-### Admin App
-
-*   **User Authentication:** Secure login for administrators.
-*   **Vehicle Management:** Add, edit, and delete vehicles from the system.
-*   **Machine Management:** Add, edit, and delete machines from the system.
-
-## Current Request
-
-**Request:** Create a second app for administration.
-
-**Plan:**
-
-1.  **Create a new entry point** for the admin app (`main_admin.dart`).
-2.  **Set up Firebase authentication** to secure the admin app.
-3.  **Create data models** for vehicles and machines (`Vehicle.dart`, `Machine.dart`).
-4.  **Implement a Firestore service** (`FirestoreService.dart`) to manage the data.
-5.  **Build the admin UI** with the following screens:
-    *   `LoginScreen.dart`: A screen for administrators to log in.
-    *   `AdminDashboard.dart`: The main dashboard with tabs for managing vehicles and machines.
-    *   `VehicleManagementScreen.dart`: A screen to list, add, edit, and delete vehicles.
-    *   `MachineManagementScreen.dart`: A screen to list, add, edit, and delete machines.
-6.  **Create reusable form widgets** (`VehicleEditForm.dart`, `MachineEditForm.dart`) for adding and editing data.

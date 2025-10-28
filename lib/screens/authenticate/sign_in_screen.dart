@@ -1,18 +1,18 @@
 
 import 'package:flutter/material.dart';
-import 'package:untitled/services/AuthService.dart';
+import 'package:myapp/services/auth_service.dart';
+import 'package:provider/provider.dart';
 
-class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+class SignInScreen extends StatefulWidget {
+  const SignInScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  State<SignInScreen> createState() => _SignInScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _SignInScreenState extends State<SignInScreen> {
   final AuthService _auth = AuthService();
   final _formKey = GlobalKey<FormState>();
-
   String email = '';
   String password = '';
   String error = '';
@@ -21,7 +21,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Login to Admin Panel'),
+        title: const Text('Sign In'),
       ),
       body: Container(
         padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 50.0),
@@ -35,28 +35,21 @@ class _LoginScreenState extends State<LoginScreen> {
                 onChanged: (val) {
                   setState(() => email = val);
                 },
-                decoration: const InputDecoration(
-                  hintText: 'Email',
-                ),
               ),
               const SizedBox(height: 20.0),
               TextFormField(
                 obscureText: true,
-                validator: (val) =>
-                    val!.length < 6 ? 'Enter a password 6+ chars long' : null,
+                validator: (val) => val!.length < 6 ? 'Enter a password 6+ chars long' : null,
                 onChanged: (val) {
                   setState(() => password = val);
                 },
-                decoration: const InputDecoration(
-                  hintText: 'Password',
-                ),
               ),
               const SizedBox(height: 20.0),
               ElevatedButton(
-                child: const Text('Sign In'),
+                child: const Text('Sign in'),
                 onPressed: () async {
                   if (_formKey.currentState!.validate()) {
-                    dynamic result = await _auth.signIn(email, password);
+                    dynamic result = await _auth.signInWithEmailAndPassword(email, password);
                     if (result == null) {
                       setState(() => error = 'Could not sign in with those credentials');
                     }

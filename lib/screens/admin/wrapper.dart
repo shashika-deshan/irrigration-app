@@ -2,8 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:provider/provider.dart';
-import 'package:untitled/screens/admin/AdminDashboard.dart';
-import 'package:untitled/screens/admin/LoginScreen.dart';
+import 'package:myapp/screens/admin/admin_dashboard_screen.dart';
+import 'package:myapp/screens/admin/login_screen.dart';
 
 class Wrapper extends StatelessWidget {
   const Wrapper({super.key});
@@ -15,7 +15,7 @@ class Wrapper extends StatelessWidget {
     if (user == null) {
       return const LoginScreen();
     } else {
-      return const AdminDashboard();
+      return const AdminDashboardScreen();
     }
   }
 }
